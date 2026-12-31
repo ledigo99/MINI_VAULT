@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}내 금고 · PW Pocket{% endblock %}
+{% block content %}
+<section class="vault-head">
+  <div><div class="eyebrow"><span class="status-dot"></span> YOUR PRIVATE VAULT</div><h1>내 금고<span class="title-period">.</span></h1><p class="muted">저장된 로그인 정보를 안전하게 관리하세요.</p></div>
+  <a class="button button-primary" href="{{ url_for('new_entry') }}"><span class="plus">＋</span> 새 항목</a>
+</section>
+<section class="vault-panel">
+  <div class="panel-top"><div><h2>저장된 계정</h2><span class="count-pill">{{ entries|length }}</span></div><span class="encrypted-label"><span>●</span> 암호화 저장 중</span></div>
+  {% if entries %}
+  <div class="entry-list">
+    {% for entry in entries %}
+    <article class="entry-row">
+      <div class="service-icon">{{ entry.title[:1]|upper }}</div>
+      <div class="entry-main"><div class="entry-title-row"><a href="{{ url_for('edit_entry', entry_id=entry.id) }}" class="entry-title">{{ entry.title }}</a>{% if entry.read_only %}<span class="readonly-badge">◈ 읽기 전용</span>{% endif %}</div><div class="entry-sub">{{ entry.username or '아이디 없음' }}{% if entry.website %}<span class="separator">·</span>{{ entry.website }}{% endif %}</div></div>
+      <span class="updated">{{ entry.updated_at }}</span>
+      <a class="row-arrow" href="{{ url_for('edit_entry', entry_id=entry.id) }}" aria-label="{{ entry.title }} 수정">↗</a>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state"><div class="empty-icon">⌑</div><h3>아직 저장된 항목이 없어요</h3><p>자주 사용하는 계정 정보를 추가해 금고를 채워보세요.</p><a class="button button-outline" href="{{ url_for('new_entry') }}">첫 항목 추가하기 <span>→</span></a></div>
+  {% endif %}
+</section>
+<div class="vault-note"><span class="lock-icon">◈</span><span>마스터 비밀번호를 잊으면 암호화된 항목을 복구할 수 없습니다.</span><span class="note-spark">✳</span></div>
+{% endblock %}

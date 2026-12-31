@@ -1,0 +1,21 @@
+services:
+  pw-pocket:
+    image: pw-pocket:local
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5000:5000"
+    environment:
+      PW_POCKET_SECRET_KEY: ${PW_POCKET_SECRET_KEY:?Set PW_POCKET_SECRET_KEY in .env}
+      PW_POCKET_DB: /data/pwpocket.sqlite3
+      PW_POCKET_CONTAINER: "1"
+      PW_POCKET_HTTPS: "0"
+    volumes:
+      - ./data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

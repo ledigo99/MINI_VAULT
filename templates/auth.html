@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ '계정 만들기' if mode == 'register' else '로그인' }} · PW Pocket{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-intro">
+    <div class="eyebrow"><span class="status-dot"></span> PERSONAL PASSWORD VAULT</div>
+    <h1>중요한 로그인 정보를<br><em>한곳에 안전하게.</em></h1>
+    <p>각 항목을 암호화해 SQLite에 저장합니다. 마스터 비밀번호는 복구할 수 없으니 꼭 기억해 주세요.</p>
+    <div class="feature-row"><span class="feature-icon">⌁</span><span><strong>AES-GCM 암호화</strong><small>저장 전 항목별 암호화</small></span></div>
+    <div class="feature-row"><span class="feature-icon">◈</span><span><strong>내 기기에서 관리</strong><small>가벼운 로컬 SQLite 데이터베이스</small></span></div>
+  </div>
+  <section class="card auth-card">
+    <div class="card-kicker">{{ 'GET STARTED' if mode == 'register' else 'WELCOME BACK' }}</div>
+    <h2>{{ '금고 계정 만들기' if mode == 'register' else '금고 열기' }}</h2>
+    <p class="muted">{{ '기억할 수 있는 강한 마스터 비밀번호를 설정하세요.' if mode == 'register' else '마스터 비밀번호로 암호화된 금고를 엽니다.' }}</p>
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>아이디<input name="username" autocomplete="username" minlength="3" maxlength="80" required value="{{ request.form.get('username', '') }}" placeholder="사용할 아이디"></label>
+      <label>마스터 비밀번호<input name="master_password" type="password" autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" minlength="{{ 12 if mode == 'register' else 1 }}" required placeholder="{{ '12자 이상' if mode == 'register' else '마스터 비밀번호' }}"></label>
+      {% if mode == 'register' %}<p class="field-help">마스터 비밀번호를 잊으면 저장한 데이터를 복구할 수 없습니다.</p>{% endif %}
+      <button type="submit" class="button button-primary button-wide">{{ '금고 만들기' if mode == 'register' else '로그인' }} <span>→</span></button>
+    </form>
+    <div class="auth-switch">{{ '이미 계정이 있나요?' if mode == 'register' else '처음이신가요?' }} <a href="{{ url_for('login' if mode == 'register' else 'register') }}">{{ '로그인' if mode == 'register' else '계정 만들기' }}</a></div>
+  </section>
+</section>
+{% endblock %}
